@@ -1,0 +1,30 @@
+{
+ "name": "kglusinski/sales",
+ "description": "Symboliczny moduł Sales: dodawanie produktów do koszyka i naliczanie promocji (co 5-ty za darmo, 10% powyżej 100 PLN) z wyborem najlepszej zniżki.",
+ "type": "library",
+ "license": "MIT",
+ "version": "1.0.0",
+ "require": {
+  "php": ">=8.2"
+ },
+ "autoload": {
+  "psr-4": {
+   "Kglusinski\\Sales\\": "src/"
+  }
+ },
+ "autoload-dev": {
+  "psr-4": {
+   "Kglusinski\\Sales\\Tests\\": "tests/"
+  }
+ },
+ "require-dev": {
+  "phpunit/phpunit": "^12.3",
+  "phpstan/phpstan": "^2.1"
+ },
+ "minimum-stability": "stable",
+ "prefer-stable": true,
+ "scripts": {
+  "test": "phpunit",
+  "stan": "phpstan analyse src --level=max"
+ }
+}
