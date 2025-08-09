@@ -44,6 +44,32 @@ $offer = $calculator->present($cart);
 // $offer->discount->amount() === 100
 // $offer->total->amount() === 400
 // $offer->appliedPromotion === 'every_fifth_free'
+
+## Selektor promocji i breakdown
+
+Oferta wybiera jedną, najlepszą promocję za pomocą selektora. Domyślnie używany jest `BestDiscountSelector`,
+który wybiera promocję o najwyższym rabacie (przy remisie wygrywa pierwsza na liście przekazanej do `OfferCalculator`).
+
+Możesz jawnie podać selektor lub zaimplementować własny (`PromotionSelector`):
+
+```php
+use Kglusinski\Sales\{OfferCalculator, EveryFifthFree, TenPercentOverThreshold, BestDiscountSelector};
+
+$selector = new BestDiscountSelector(); // opcjonalne, to jest domyślny
+$calc = new OfferCalculator([
+    new EveryFifthFree(),
+    new TenPercentOverThreshold(),
+], $selector);
+```
+
+`Offer` zawiera również `breakdown` – listę linii rabatowych (`DiscountLine`),
+które pozwalają zaprezentować zastosowaną promocję i jej kwotę:
+
+```php
+foreach ($offer->breakdown as $line) {
+    // $line->promotionName (string)
+    // $line->amount (Money)
+}
 ```
 
 ## Licencja

@@ -7,23 +7,28 @@ namespace Kglusinski\Sales;
 final class OfferCalculator
 {
     /** @param Promotion[] $promotions */
-    public function __construct(private readonly array $promotions)
-    {
+    public function __construct(
+        private readonly array $promotions,
+        private readonly ?PromotionSelector $selector = null
+    ) {
     }
 
     public function present(Cart $cart): Offer
     {
         $subtotal = $cart->subtotal();
-        $bestDiscount = Money::fromInt(0);
-        $bestName = null;
-        foreach ($this->promotions as $promotion) {
-            $d = $promotion->discount($cart);
-            if ($d->amount() > $bestDiscount->amount()) {
-                $bestDiscount = $d;
-                $bestName = $promotion->name();
-            }
-        }
+        $selector = $this->selector ?? new BestDiscountSelector();
+
+        $selected = $selector->select($cart, $this->promotions);
+        $bestDiscount = $selected ? $selected->discount : Money::fromInt(0);
+        $bestName = $selected ? $selected->promotionName : null;
+
         $total = $subtotal->sub($bestDiscount);
-        return new Offer($subtotal, $bestDiscount, $total, $bestName);
+
+        $breakdown = [];
+        if ($bestName !== null) {
+            $breakdown[] = new DiscountLine($bestName, $bestDiscount);
+        }
+
+        return new Offer($subtotal, $bestDiscount, $total, $bestName, $breakdown);
     }
 }

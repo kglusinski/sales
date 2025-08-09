@@ -13,7 +13,7 @@ final class TenPercentOverThreshold implements Promotion
     public function discount(Cart $cart): Money
     {
         $subtotal = $cart->subtotal();
-        if ($subtotal->amount() > self::THRESHOLD_GROSZE) { // strictly greater than 100 PLN
+        if ($subtotal->amount() > self::THRESHOLD_GROSZE) {
             return $subtotal->percent(10);
         }
         return Money::fromInt(0);
